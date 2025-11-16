@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyvora Shop 🌌🖤</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Roboto',sans-serif; background-color:#0D0D0D; color:#E0E0E0; overflow-x:hidden;}
+    a { text-decoration:none; color:inherit;}
+
+    /* Particles Canvas */
+    #particles-js { position:fixed; width:100%; height:100%; z-index:-1; }
+
+    /* Container */
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+    /* Hero Section */
+    .hero { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; text-align:center; }
+    .hero h1 { font-family:'Montserrat',sans-serif; font-size:3rem; color:#6E48AA; margin-bottom:20px; text-shadow:0 0 10px #FF4F79; }
+    .hero p { font-size:1.2rem; margin-bottom:30px; }
+    .hero .btn { background-color:#FF4F79; color:#fff; padding:15px 30px; border:none; border-radius:8px; cursor:pointer; transition:0.3s ease; text-shadow:0 0 5px #000; }
+    .hero .btn:hover { background-color:#E03F68; transform:scale(1.05); }
+
+    h2 { font-family:'Montserrat',sans-serif; font-size:2rem; color:#6E48AA; margin:40px 0 20px; text-align:center; text-shadow:0 0 5px #FF4F79; }
+
+    /* Products Grid */
+    .products { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:20px; margin-bottom:50px; }
+    .product-card { background-color:#1A1A1A; padding:20px; border-radius:10px; display:flex; flex-direction:column; align-items:center; text-align:center; transition:0.3s ease; cursor:pointer; position:relative;}
+    .product-card:hover { box-shadow:0 0 20px #FF4F79; transform: translateY(-5px) scale(1.02); }
+    .product-card img { width:100%; border-radius:8px; margin-bottom:15px; }
+    .product-card h3 { margin-bottom:10px; color:#FF4F79; }
+    .product-card p { margin-bottom:15px; }
+    .product-card .btn { padding:10px 20px; border-radius:6px; background:#6E48AA; color:#fff; transition:0.3s; text-shadow:0 0 3px #000; }
+    .product-card .btn:hover { background:#FF4F79; }
+
+    /* Mini Cart Badge */
+    #cart-badge { position:fixed; top:20px; right:20px; background:#FF4F79; color:#fff; padding:10px 15px; border-radius:50%; font-weight:bold; cursor:pointer; box-shadow:0 0 10px #FF4F79; }
+
+    /* Footer */
+    footer { text-align:center; padding:40px 20px; border-top:1px solid #2A2A2A; font-size:0.9rem; }
+    footer a { margin:0 10px; color:#6E48AA; transition:0.3s; }
+    footer a:hover { color:#FF4F79; }
+
+  </style>
+</head>
+<body>
+
+<!-- Particles Background -->
+<div id="particles-js"></div>
+
+<!-- Mini Cart -->
+<div id="cart-badge">0 🛒</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Nyvora Shop 🌌🖤</h1>
+  <p>Templates, wallpapers, and tools designed for the mysterious and bold.</p>
+  <button class="btn" onclick="document.getElementById('products').scrollIntoView({ behavior: 'smooth' });">Explore Free Products</button>
+</section>
+
+<div class="container">
+
+  <!-- Products -->
+  <h2 id="products">Products 📦</h2>
+  <div class="products">
+    <div class="product-card">
+      <img src="https://via.placeholder.com/250x150?text=Mystic+Wallpaper+Pack" alt="Mystic Wallpaper Pack">
+      <h3>Mystic Wallpaper Pack 🌌✨</h3>
+      <p>Dark wallpapers to vibe with your digital space.</p>
+      <button class="btn" onclick="addToCart(this)">Download Free</button>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/250x150?text=Neon+UI+Template" alt="Neon UI Template">
+      <h3>Neon UI Template 🖤💻</h3>
+      <p>Minimal HTML/CSS template for dark web projects.</p>
+      <button class="btn" onclick="addToCart(this)">Download Free</button>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/250x150?text=Gaming+Icons+Set" alt="Gaming Icons Set">
+      <h3>Gaming Icons Set 🎮🔥</h3>
+      <p>Free icons for Twitch, Discord, or streams.</p>
+      <button class="btn" onclick="addToCart(this)">Download Free</button>
+    </div>
+  </div>
+
+  <!-- Why Nyvora -->
+  <h2>Why Nyvora? 💡</h2>
+  <p style="text-align:center; max-width:800px; margin:0 auto 50px;">Nyvora is built for creators, devs, and digital dreamers. Start free, explore premium, and take your digital world to the next level.</p>
+
+  <!-- Footer -->
+  <footer>
+    <p>Nyvora 🌌🖤 – Dark vibes. Clean design. Infinite creativity.</p>
+    <div>
+      <a href="#">IG</a> | <a href="#">FB</a> | <a href="#">Discord</a> | <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- JS: Mini Cart + Particles -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+  // Initialize particles.js
+  particlesJS("particles-js", {
+    "particles": {
+      "number": { "value": 80 },
+      "color": { "value": "#6E48AA" },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.5 },
+      "size": { "value": 3 },
+      "line_linked": { "enable": true, "distance": 150, "color": "#6E48AA", "opacity": 0.3, "width": 1 },
+      "move": { "enable": true, "speed": 2 }
+    }
+  });
+
+  // Mini cart functionality
+  let cartCount = 0;
+  const cartBadge = document.getElementById('cart-badge');
+
+  function addToCart(btn) {
+    cartCount++;
+    cartBadge.textContent = cartCount + ' 🛒';
+    alert('Added to cart! 🌌');
+  }
+</script>
+
+</body>
+</html>
